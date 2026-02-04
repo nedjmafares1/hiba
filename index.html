@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <title>محاكي سلاسل ماركوف</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="glass-container">
+        <h1>تحليل سلاسل ماركوف</h1>
+        
+        <div class="input-group">
+            <label>عدد الحالات (Nb):</label>
+            <input type="number" id="nbStates" min="1" value="3">
+            <button onclick="generateMatrix()">إنشاء المصفوفة</button>
+        </div>
+
+        <div id="matrix-section" class="hidden">
+            <h3>مصفوفة الانتقال (Transition Matrix)</h3>
+            <div id="matrixGrid" class="matrix-grid"></div>
+            
+            <div class="params">
+                <div class="param-box">
+                    <label>اللحظة t:</label>
+                    <input type="number" id="timeT" value="0">
+                </div>
+                <div class="param-box">
+                    <label>التوزيع π(t):</label>
+                    <input type="text" id="piT" placeholder="مثال: 0.5, 0.5, 0">
+                </div>
+                <div class="param-box">
+                    <label>اللحظة K:</label>
+                    <input type="number" id="timeK" value="1">
+                </div>
+            </div>
+            
+            <button class="calc-btn" onclick="calculateMarkov()">حساب النتيجة π(K)</button>
+        </div>
+
+        <div id="result" class="result-area"></div>
+    </div>
+    <script src="js/script.js"></script>
+</body>
+</html>
